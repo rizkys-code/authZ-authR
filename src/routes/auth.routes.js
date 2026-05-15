@@ -12,7 +12,7 @@ router.post("/logout", verifyToken, logout)
 
 // Protected routes (butuh token)
 router.get("/profile", verifyToken, checkRole("admin", "user"), (req, res) => {
-    res.json({ message: "Profile accessed", user: req.user })
+    res.json({ message: "User panel accessed", user: req.user })
 })
 
 // Admin only routes

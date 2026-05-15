@@ -38,12 +38,12 @@ export const loginUser = async ({email, password}) =>{
         id: user.id,
         email: user.email,
         role: user.role
-    },"SECRET_KEY",{
+    },process.env.JWT_SECRET,{
         expiresIn: "2h"
     })
 
     const RefreshToken = jwt.sign ({id: user.id, email: user.email},
-        "REFRESH_SECRET",{ expiresIn:"7d"
+        process.env.JWT_REFRESH_SECRET,{ expiresIn:"7d"
     })
     
     await saveRefreshToken(user.id, RefreshToken)
@@ -63,13 +63,13 @@ export const refreshTokenService = async(rt)=>{
     const user = rows[0]
 
     try {
-        jwt.verify(rt,"REFRESH_SECRET")
+        jwt.verify(rt,process.env.JWT_REFRESH_SECRET)
     } catch (error) {
         throw new Error("Refresh Token Expires or invalid")
     }
 
 
-    const newAccessToken = jwt.sign({id:user.id, email: user.email},"SECRET_KEY",{expiresIn:"1h"}
+    const newAccessToken = jwt.sign({id:user.id, email: user.email},process.env.JWT_SECRET,{expiresIn:"1h"}
     )
     return {token: newAccessToken}
 }
