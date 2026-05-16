@@ -74,10 +74,3 @@ export const refreshTokenService = async(rt)=>{
     return {token: newAccessToken}
 }
 
-export const logoutUser = async(id)=>{
-    await saveRefreshToken(id,null)
-    return{
-        message:"Success"
-    }
-
-}
